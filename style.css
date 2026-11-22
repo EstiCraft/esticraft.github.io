@@ -78,3 +78,40 @@ footer {
     text-align: center;
     padding: 20px;
 }
+
+/* Strona główna aplikacji: nagłówek, funkcje, zrzuty ekranu */
+.hero { margin: 8px 0 16px; }
+.hero .app-icon { width: 96px; height: 96px; border-radius: 22px; display: block; }
+.lead { font-size: 19px; }
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+}
+.feature {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px 16px 8px;
+}
+.feature h3 { font-size: 17px; margin-top: 12px; }
+.feature p { font-size: 15px; margin-top: 4px; }
+
+.shots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+.shots figure { margin: 0; text-align: center; }
+.shots img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+}
+.shots figcaption { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+@media (max-width: 520px) {
+    .shots { grid-template-columns: repeat(3, 70%); overflow-x: auto; scroll-snap-type: x mandatory; }
+    .shots figure { scroll-snap-align: start; }
+}
