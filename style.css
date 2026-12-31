@@ -99,10 +99,14 @@ footer {
 
 .shots {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-auto-flow: column;
+    grid-auto-columns: 30%;
     gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
 }
-.shots figure { margin: 0; text-align: center; }
+.shots figure { margin: 0; text-align: center; scroll-snap-align: start; }
 .shots img {
     width: 100%;
     height: auto;
@@ -111,7 +115,9 @@ footer {
 }
 .shots figcaption { color: var(--muted); font-size: 14px; margin-top: 4px; }
 
+.whatsnew { padding-left: 20px; }
+.whatsnew li { margin: 6px 0; font-size: 15px; }
+
 @media (max-width: 520px) {
-    .shots { grid-template-columns: repeat(3, 70%); overflow-x: auto; scroll-snap-type: x mandatory; }
-    .shots figure { scroll-snap-align: start; }
+    .shots { grid-auto-columns: 70%; }
 }
